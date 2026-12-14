@@ -1,0 +1,374 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Perfil público mínimo de usuario sin PII sensible",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activeOrgId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Datos personales aislados (PII) del usuario autenticado",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Estudio jurídico o tenant aislado",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "plan": { "type": "string", "enum": ["Solo", "Professional", "Studio", "Enterprise"] },
+        "isDemo": { "type": "boolean" },
+        "ruc": { "type": "string", "maxLength": 40 },
+        "ciudad": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "nombre", "plan", "isDemo", "createdAt", "updatedAt"]
+    },
+    "OrgMember": {
+      "title": "OrgMember",
+      "description": "Membresía y rol RBAC dentro de una organización",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["Socio Administrador", "Abogado", "Procurador", "Asistente", "Finanzas", "Auditor", "Cliente Externo"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "orgId", "role", "displayName", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Cliente del estudio jurídico",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "documento": { "type": "string", "maxLength": 80 },
+        "tipo": { "type": "string", "enum": ["Persona Física", "Persona Jurídica"] },
+        "email": { "type": "string", "maxLength": 200 },
+        "telefono": { "type": "string", "maxLength": 60 },
+        "estado": { "type": "string", "enum": ["Prospecto", "Activo", "Inactivo"] },
+        "portalHabilitado": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "nombre", "tipo", "estado", "portalHabilitado", "createdAt", "updatedAt"]
+    },
+    "Matter": {
+      "title": "Matter",
+      "description": "Asunto judicial o corporativo con sala estratégica War Room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "fuero": { "type": "string", "maxLength": 80 },
+        "circunscripcion": { "type": "string", "maxLength": 120 },
+        "organo": { "type": "string", "maxLength": 180 },
+        "expediente": { "type": "string", "maxLength": 80 },
+        "caratula": { "type": "string", "maxLength": 400 },
+        "rolCliente": { "type": "string", "maxLength": 80 },
+        "responsable": { "type": "string", "maxLength": 120 },
+        "estado": { "type": "string", "enum": ["Activo", "En negociación", "Suspendido", "Cerrado"] },
+        "warRoom": { "type": "object" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "titulo", "fuero", "estado", "warRoom", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Tarea del Command Center",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matterId": { "type": "string", "maxLength": 128 },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "descripcion": { "type": "string", "maxLength": 2000 },
+        "prioridad": { "type": "string", "enum": ["Crítico", "Importante", "Delegado", "En espera"] },
+        "estado": { "type": "string", "enum": ["Pendiente", "En progreso", "Completada"] },
+        "fechaLimite": { "type": "string", "maxLength": 32 },
+        "responsable": { "type": "string", "maxLength": 120 },
+        "objetivoSemanal": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "titulo", "prioridad", "estado", "fechaLimite", "responsable", "objetivoSemanal", "createdAt", "updatedAt"]
+    },
+    "Followup": {
+      "title": "Followup",
+      "description": "Seguimiento de terceros o clientes (7/15/30 días)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "matterId": { "type": "string", "maxLength": 128 },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "categoria": { "type": "string", "enum": ["Esperando cliente", "Esperando tercero"] },
+        "subtipo": { "type": "string", "maxLength": 60 },
+        "responsable": { "type": "string", "maxLength": 120 },
+        "fechaInicio": { "type": "string", "maxLength": 32 },
+        "alertaDias": { "type": "number" },
+        "estado": { "type": "string", "enum": ["Pendiente", "Alertado", "Resuelto"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "titulo", "categoria", "subtipo", "responsable", "fechaInicio", "alertaDias", "estado", "createdAt", "updatedAt"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Reunión y consulta en Client Meeting Hub",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "matterId": { "type": "string", "maxLength": 128 },
+        "fecha": { "type": "string", "maxLength": 40 },
+        "tipo": { "type": "string", "enum": ["Primera consulta", "Reunión estratégica", "Seguimiento"] },
+        "problema": { "type": "string", "maxLength": 1000 },
+        "objetivo": { "type": "string", "maxLength": 1000 },
+        "documentos": { "type": "string", "maxLength": 1000 },
+        "notas": { "type": "string", "maxLength": 8000 },
+        "consentimientoGrabacion": { "type": "boolean" },
+        "resumenIA": { "type": "string", "maxLength": 4000 },
+        "pendientes": { "type": "array" },
+        "presupuestoSugerido": { "type": "string", "maxLength": 500 },
+        "proximoContacto": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "fecha", "tipo", "problema", "consentimientoGrabacion", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Movimiento operativo de honorarios, anticipos o gastos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "matterId": { "type": "string", "maxLength": 128 },
+        "categoria": { "type": "string", "enum": ["Honorario", "Anticipo", "Gasto recuperable"] },
+        "concepto": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "montoAcordado": { "type": "number" },
+        "montoPagado": { "type": "number" },
+        "moneda": { "type": "string", "enum": ["PYG", "USD"] },
+        "estado": { "type": "string", "enum": ["Pendiente", "Parcial", "Cobrado", "Vencido"] },
+        "fecha": { "type": "string", "maxLength": 32 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "categoria", "concepto", "montoAcordado", "montoPagado", "moneda", "estado", "fecha", "createdAt", "updatedAt"]
+    },
+    "TimeEntry": {
+      "title": "TimeEntry",
+      "description": "Registro de tiempo facturable o administrativo",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "matterId": { "type": "string", "maxLength": 128 },
+        "actividad": { "type": "string", "enum": ["Redacción", "Investigación", "Audiencia", "Consulta", "Administración"] },
+        "descripcion": { "type": "string", "maxLength": 500 },
+        "facturable": { "type": "boolean" },
+        "inicio": { "type": "string", "maxLength": 40 },
+        "fin": { "type": "string", "maxLength": 40 },
+        "duracionSegundos": { "type": "number" },
+        "responsable": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "actividad", "facturable", "inicio", "fin", "duracionSegundos", "responsable", "createdAt", "updatedAt"]
+    },
+    "KnowledgeNote": {
+      "title": "KnowledgeNote",
+      "description": "Nota jurídica del Knowledge Vault",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "categoria": { "type": "string", "maxLength": 80 },
+        "contenido": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "relevancia": { "type": "string", "maxLength": 1000 },
+        "cuandoUsar": { "type": "string", "maxLength": 1000 },
+        "fuenteOficial": { "type": "string", "maxLength": 500 },
+        "tags": { "type": "array" },
+        "visibilidad": { "type": "string", "enum": ["Privada", "Estudio"] },
+        "autor": { "type": "string", "maxLength": 120 },
+        "fecha": { "type": "string", "maxLength": 32 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "titulo", "categoria", "contenido", "tags", "visibilidad", "autor", "fecha", "createdAt", "updatedAt"]
+    },
+    "TenantModuleRecord": {
+      "title": "TenantModuleRecord",
+      "description": "Registro estructurado de módulos complementarios del estudio (Decisiones, Propuestas, Plazos, Evidencia, Borradores, Conflictos, Consentimientos, Incidentes, Radar Judicial, Investigaciones)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Evento inmutable de auditoría del estudio",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actor": { "type": "string", "maxLength": 120 },
+        "rol": { "type": "string", "maxLength": 60 },
+        "accion": { "type": "string", "maxLength": 300 },
+        "modulo": { "type": "string", "maxLength": 100 },
+        "recurso": { "type": "string", "maxLength": 300 },
+        "resultado": { "type": "string", "enum": ["Permitido", "Denegado"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerId", "actor", "rol", "accion", "modulo", "recurso", "resultado", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Perfil público del usuario sin PII"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Datos personales aislados (email/teléfono)"
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Estudio jurídico / Tenant"
+    },
+    "/organizations/{orgId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/OrgMember" },
+      "description": "Miembros y roles RBAC del estudio"
+    },
+    "/organizations/{orgId}/clients/{docId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Clientes del estudio"
+    },
+    "/organizations/{orgId}/matters/{docId}": {
+      "schema": { "$ref": "#/entities/Matter" },
+      "description": "Asuntos y War Rooms"
+    },
+    "/organizations/{orgId}/tasks/{docId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Tareas del Command Center"
+    },
+    "/organizations/{orgId}/followups/{docId}": {
+      "schema": { "$ref": "#/entities/Followup" },
+      "description": "Seguimientos 7/15/30 días"
+    },
+    "/organizations/{orgId}/meetings/{docId}": {
+      "schema": { "$ref": "#/entities/Meeting" },
+      "description": "Reuniones y consultas"
+    },
+    "/organizations/{orgId}/payments/{docId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Honorarios, anticipos y gastos"
+    },
+    "/organizations/{orgId}/timeEntries/{docId}": {
+      "schema": { "$ref": "#/entities/TimeEntry" },
+      "description": "Registros de tiempo facturable"
+    },
+    "/organizations/{orgId}/knowledgeNotes/{docId}": {
+      "schema": { "$ref": "#/entities/KnowledgeNote" },
+      "description": "Notas del Knowledge Vault"
+    },
+    "/organizations/{orgId}/decisions/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Decision Intelligence"
+    },
+    "/organizations/{orgId}/proposals/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Revenue Engine"
+    },
+    "/organizations/{orgId}/deadlines/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Legal Deadline Guardian"
+    },
+    "/organizations/{orgId}/evidenceItems/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Evidence Intelligence Lab"
+    },
+    "/organizations/{orgId}/drafts/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Legal Drafting Studio"
+    },
+    "/organizations/{orgId}/conflictChecks/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Conflict of Interest Shield"
+    },
+    "/organizations/{orgId}/consents/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Consentimientos Ley 7593/2025"
+    },
+    "/organizations/{orgId}/incidents/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Incidentes de seguridad"
+    },
+    "/organizations/{orgId}/litigationUpdates/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Litigation Radar manual"
+    },
+    "/organizations/{orgId}/researchLogs/{docId}": {
+      "schema": { "$ref": "#/entities/TenantModuleRecord" },
+      "description": "Historial de investigación BACN/CSJ/PJ"
+    },
+    "/organizations/{orgId}/auditEvents/{docId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Bitácora inmutable de auditoría"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BLACK & COPPER — Legal OS Elite",
+  "description": "Sistema Operativo Jurídico Integral para abogados y estudios jurídicos de Paraguay.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
